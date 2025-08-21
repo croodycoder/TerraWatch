@@ -1,0 +1,21 @@
+# action.yml
+
+name: 'TerraWatch Drift Detector'
+description: 'A simple action to check for Terraform infrastructure drift and fail if drift is detected.'
+author: 'croodycoder' # <-- Change this!
+
+inputs:
+  path:
+    description: 'The directory of the Terraform code to check.'
+    required: true
+    default: '.'
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
+  
+  # This section is the key: it maps the 'path' input from the
+  # workflow file to the '--path' command-line flag in our Go program.
+  args:
+    - '--path'
+    - ${{ inputs.path }}

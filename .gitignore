@@ -1,0 +1,15 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfplan
+
+# Go build files
+TerraWatch
+
+# Local example files
+examples/demo-local/hello.txt
+
+# Mac specific files
+.DS_Store
